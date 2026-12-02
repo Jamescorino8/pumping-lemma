@@ -56,6 +56,19 @@ def demonstrate(p):
     pumped = pump(x, y, z, J)
     print(f"\nPump with j = {J}: xy^{J}z = '{x}' + '{y}'*{J} + '{z}'")
     print(f"  xy^{J}z = {pumped}")
+
+    zeros, ones = pumped.count("0"), pumped.count("1")
+    print("\nWhy xy^jz is not in L:")
+    print(f"  It has {zeros} 0s and {ones} 1s. Pumping y = 0^{len(y)} added 0s but no 1s,")
+    print("  so the counts no longer match.")
+    print(f"  xy^{J}z in L? {in_language(pumped)}")
+    all_fail = all(not in_language(pump(a, b, c, J)) for a, b, c in splits)
+    print(f"  Pumped string leaves L for all {len(splits)} valid splits? {all_fail}")
+
+    print("\nConclusion:")
+    print("  Every valid split of w can be pumped out of L, which contradicts")
+    print("  the Pumping Lemma. The same argument works for any p, so the")
+    print("  assumption is false: L = {0^n 1^n | n >= 0} is not regular.")
     print()
 
 
