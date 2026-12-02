@@ -16,6 +16,14 @@ def is_valid_split(x, y, p):
     return len(y) > 0 and len(x + y) <= p
 
 
+def all_valid_splits(w, p):
+    splits = []
+    for i in range(p + 1):
+        for j in range(i + 1, p + 1):
+            splits.append(split(w, i, j))
+    return splits
+
+
 def demonstrate(p):
     print(f"===== Pumping Lemma demo, p = {p} =====")
     print("L = {0^n 1^n | n >= 0}")
@@ -32,6 +40,13 @@ def demonstrate(p):
     print(f"  |y| = {len(y)} > 0? {len(y) > 0}")
     print(f"  |xy| = {len(x + y)} <= p = {p}? {len(x + y) <= p}")
     print(f"  Valid split? {is_valid_split(x, y, p)}")
+
+    print("\nWhy y contains only 0s:")
+    print(f"  |xy| <= p and the first {p} symbols of w are all 0s,")
+    print("  so xy lies inside the 0s and y = 0^k for some k >= 1.")
+    splits = all_valid_splits(w, p)
+    only_zeros = all(set(y) == {"0"} for x, y, z in splits)
+    print(f"  Checked all {len(splits)} valid splits: y is all 0s in every one? {only_zeros}")
     print()
 
 
