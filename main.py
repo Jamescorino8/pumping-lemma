@@ -1,4 +1,5 @@
 P_VALUES = [3, 5]
+J = 2
 
 
 def in_language(s):
@@ -24,6 +25,10 @@ def all_valid_splits(w, p):
     return splits
 
 
+def pump(x, y, z, j):
+    return x + y * j + z
+
+
 def demonstrate(p):
     print(f"===== Pumping Lemma demo, p = {p} =====")
     print("L = {0^n 1^n | n >= 0}")
@@ -47,6 +52,10 @@ def demonstrate(p):
     splits = all_valid_splits(w, p)
     only_zeros = all(set(y) == {"0"} for x, y, z in splits)
     print(f"  Checked all {len(splits)} valid splits: y is all 0s in every one? {only_zeros}")
+
+    pumped = pump(x, y, z, J)
+    print(f"\nPump with j = {J}: xy^{J}z = '{x}' + '{y}'*{J} + '{z}'")
+    print(f"  xy^{J}z = {pumped}")
     print()
 
 
