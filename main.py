@@ -40,7 +40,7 @@ def demonstrate(p):
     print(f"  |w| = {len(w)} >= p = {p}? {len(w) >= p}")
 
     x, y, z = split(w, 1, p)
-    print(f"\nDecomposition: w = xyz")
+    print("\nExample decomposition: w = xyz")
     print(f"  x = '{x}', y = '{y}', z = '{z}'")
     print(f"  |y| = {len(y)} > 0? {len(y) > 0}")
     print(f"  |xy| = {len(x + y)} <= p = {p}? {len(x + y) <= p}")
@@ -54,11 +54,12 @@ def demonstrate(p):
     print(f"  Checked all {len(splits)} valid splits: y is all 0s in every one? {only_zeros}")
 
     pumped = pump(x, y, z, J)
-    print(f"\nPump with j = {J}: xy^{J}z = '{x}' + '{y}'*{J} + '{z}'")
+    parts = " + ".join(f"'{s}'" for s in [x] + [y] * J + [z])
+    print(f"\nPump with j = {J}: xy^{J}z = {parts}")
     print(f"  xy^{J}z = {pumped}")
 
     zeros, ones = pumped.count("0"), pumped.count("1")
-    print("\nWhy xy^jz is not in L:")
+    print(f"\nWhy xy^{J}z is not in L:")
     print(f"  It has {zeros} 0s and {ones} 1s. Pumping y = 0^{len(y)} added 0s but no 1s,")
     print("  so the counts no longer match.")
     print(f"  xy^{J}z in L? {in_language(pumped)}")

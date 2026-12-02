@@ -1,0 +1,66 @@
+===== Pumping Lemma demo, p = 3 =====
+L = {0^n 1^n | n >= 0}
+Assume L is regular. Then there is a pumping length p = 3.
+
+Witness: w = 0^3 1^3 = 000111
+  w in L? True
+  |w| = 6 >= p = 3? True
+
+Example decomposition: w = xyz
+  x = '0', y = '00', z = '111'
+  |y| = 2 > 0? True
+  |xy| = 3 <= p = 3? True
+  Valid split? True
+
+Why y contains only 0s:
+  |xy| <= p and the first 3 symbols of w are all 0s,
+  so xy lies inside the 0s and y = 0^k for some k >= 1.
+  Checked all 6 valid splits: y is all 0s in every one? True
+
+Pump with j = 2: xy^2z = '0' + '00' + '00' + '111'
+  xy^2z = 00000111
+
+Why xy^2z is not in L:
+  It has 5 0s and 3 1s. Pumping y = 0^2 added 0s but no 1s,
+  so the counts no longer match.
+  xy^2z in L? False
+  Pumped string leaves L for all 6 valid splits? True
+
+Conclusion:
+  Every valid split of w can be pumped out of L, which contradicts
+  the Pumping Lemma. The same argument works for any p, so the
+  assumption is false: L = {0^n 1^n | n >= 0} is not regular.
+
+===== Pumping Lemma demo, p = 5 =====
+L = {0^n 1^n | n >= 0}
+Assume L is regular. Then there is a pumping length p = 5.
+
+Witness: w = 0^5 1^5 = 0000011111
+  w in L? True
+  |w| = 10 >= p = 5? True
+
+Example decomposition: w = xyz
+  x = '0', y = '0000', z = '11111'
+  |y| = 4 > 0? True
+  |xy| = 5 <= p = 5? True
+  Valid split? True
+
+Why y contains only 0s:
+  |xy| <= p and the first 5 symbols of w are all 0s,
+  so xy lies inside the 0s and y = 0^k for some k >= 1.
+  Checked all 15 valid splits: y is all 0s in every one? True
+
+Pump with j = 2: xy^2z = '0' + '0000' + '0000' + '11111'
+  xy^2z = 00000000011111
+
+Why xy^2z is not in L:
+  It has 9 0s and 5 1s. Pumping y = 0^4 added 0s but no 1s,
+  so the counts no longer match.
+  xy^2z in L? False
+  Pumped string leaves L for all 15 valid splits? True
+
+Conclusion:
+  Every valid split of w can be pumped out of L, which contradicts
+  the Pumping Lemma. The same argument works for any p, so the
+  assumption is false: L = {0^n 1^n | n >= 0} is not regular.
+
