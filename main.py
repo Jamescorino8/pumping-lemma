@@ -1,3 +1,6 @@
+P_VALUES = [3, 5]
+
+
 def in_language(s):
     if len(s) % 2 != 0:
         return False
@@ -5,9 +8,16 @@ def in_language(s):
     return s == "0" * k + "1" * k
 
 
+def demonstrate(p):
+    print(f"===== Pumping Lemma demo, p = {p} =====")
+    print("L = {0^n 1^n | n >= 0}")
+    print(f"Assume L is regular. Then there is a pumping length p = {p}.")
+    print()
+
+
 def main():
-    for s in ["", "01", "0011", "0101", "001", "10"]:
-        print(s, in_language(s))
+    for p in P_VALUES:
+        demonstrate(p)
 
 
 if __name__ == "__main__":
