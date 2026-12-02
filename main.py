@@ -1,8 +1,11 @@
+"""Demonstrate the Pumping Lemma proof that 0^n 1^n is not regular."""
+
 P_VALUES = [3, 5]
 J = 2
 
 
 def in_language(s):
+    """Return True if s is in L = {0^n 1^n | n >= 0}."""
     if len(s) % 2 != 0:
         return False
     k = len(s) // 2
@@ -10,14 +13,17 @@ def in_language(s):
 
 
 def split(w, i, j):
+    """Split w at positions i and j into (x, y, z)."""
     return w[:i], w[i:j], w[j:]
 
 
 def is_valid_split(x, y, p):
+    """Check |y| > 0 and |xy| <= p."""
     return len(y) > 0 and len(x + y) <= p
 
 
 def all_valid_splits(w, p):
+    """Return every split of w with |y| > 0 and |xy| <= p."""
     splits = []
     for i in range(p + 1):
         for j in range(i + 1, p + 1):
@@ -26,10 +32,12 @@ def all_valid_splits(w, p):
 
 
 def pump(x, y, z, j):
+    """Return xy^jz."""
     return x + y * j + z
 
 
 def demonstrate(p):
+    """Print the Pumping Lemma argument for one value of p."""
     print(f"===== Pumping Lemma demo, p = {p} =====")
     print("L = {0^n 1^n | n >= 0}")
     print(f"Assume L is regular. Then there is a pumping length p = {p}.")
@@ -74,6 +82,7 @@ def demonstrate(p):
 
 
 def main():
+    """Run the demonstration for each p in P_VALUES."""
     for p in P_VALUES:
         demonstrate(p)
 
