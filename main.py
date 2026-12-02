@@ -12,6 +12,11 @@ def demonstrate(p):
     print(f"===== Pumping Lemma demo, p = {p} =====")
     print("L = {0^n 1^n | n >= 0}")
     print(f"Assume L is regular. Then there is a pumping length p = {p}.")
+
+    w = "0" * p + "1" * p
+    print(f"\nWitness: w = 0^{p} 1^{p} = {w}")
+    print(f"  w in L? {in_language(w)}")
+    print(f"  |w| = {len(w)} >= p = {p}? {len(w) >= p}")
     print()
 
 
